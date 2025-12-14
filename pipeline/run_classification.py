@@ -12,7 +12,7 @@ def main():
     df = load_raw_data()
     df = preprocess_dataframe(df)
 
-    classifier = TextClassifier(num_labels=5)
+    classifier = TextClassifier(num_labels=2)
     df["predicted_class"] = classifier.predict(df["clean_text"].tolist())
 
     df.to_excel("outputs/model_predictions/classification_output.xlsx", index=False)
